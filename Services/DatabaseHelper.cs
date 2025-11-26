@@ -10,8 +10,6 @@ namespace MauiApp1.Services
 
         public DatabaseHelper()
         {
-            // Default XAMPP MySQL connection
-            // If you changed MySQL port to 3307, update it here
             _connectionString = "Server=localhost;Port=3306;Database=smartlibrarydb;User=root;Password=;";
         }
 

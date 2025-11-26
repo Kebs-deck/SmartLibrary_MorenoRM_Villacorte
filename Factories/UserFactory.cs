@@ -2,9 +2,6 @@
 {
     using MauiApp1.Models;
 
-    /// <summary>
-    /// Factory Pattern: Creates User objects based on type
-    /// </summary>
     public class UserFactory
     {
         public static User CreateUser(

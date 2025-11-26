@@ -1,7 +1,6 @@
 ﻿using MauiApp1.Interfaces;
 using MauiApp1.Models;
 using MySql.Data.MySqlClient;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace MauiApp1.Services
@@ -73,6 +72,10 @@ namespace MauiApp1.Services
         {
             using var connection = _dbHelper.GetConnection();
             await connection.OpenAsync();
+
+            // Ensure CreatedDate is set if not provided
+            if (book.CreatedDate == default)
+                book.CreatedDate = DateTime.UtcNow;
 
             var query = @"INSERT INTO Books (Title, Author, ISBN, IsAvailable, CreatedDate) 
                          VALUES (@Title, @Author, @ISBN, @IsAvailable, @CreatedDate)";
